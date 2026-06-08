@@ -1,0 +1,250 @@
+/* ===================== HOME PAGE ===================== */
+#home {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .home-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 90% 65% at 72% 38%, rgba(200,169,126,0.07) 0%, transparent 58%),
+      radial-gradient(ellipse 55% 55% at 18% 78%, rgba(126,200,200,0.04) 0%, transparent 52%),
+      radial-gradient(ellipse 40% 40% at 92% 8%,  rgba(200,126,169,0.03) 0%, transparent 48%);
+  }
+  
+  .grid-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(200,169,126,0.032) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,169,126,0.032) 1px, transparent 1px);
+    background-size: 64px 64px;
+    -webkit-mask-image: radial-gradient(ellipse 85% 85% at 50% 40%, black 35%, transparent 100%);
+    mask-image: radial-gradient(ellipse 85% 85% at 50% 40%, black 35%, transparent 100%);
+    pointer-events: none;
+  }
+  
+  #canvas-particles {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  
+  .hero {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 0 3rem;
+    padding-top: var(--nav-height);
+  }
+  
+  .hero-content {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.75rem;
+  }
+  
+  .tag-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+    animation: tagBlink 2.5s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+  
+  h1.hero-name {
+    font-family: var(--font-display);
+    font-size: clamp(3.8rem, 6.5vw, 6.2rem);
+    font-weight: 900;
+    line-height: 0.93;
+    letter-spacing: -0.03em;
+  }
+  
+  h1.hero-name em {
+    display: block;
+    font-style: italic;
+    background: linear-gradient(135deg, #c8a97e 0%, #f0d9b8 40%, #c8a97e 70%, #a8894e 100%);
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 6s ease infinite;
+  }
+  
+  .hero-desc {
+    margin-top: 1.85rem;
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.9;
+    max-width: 490px;
+  }
+  
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2.75rem;
+    flex-wrap: wrap;
+  }
+  
+  .skill-orbit {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  
+  /* ===================== SKILLS OVERVIEW ===================== */
+  #skills-overview {
+    padding-top: var(--nav-height);
+    min-height: 100vh;
+  }
+  
+  .skills-hero {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 5.5rem 3rem 4.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .skills-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 75% 75% at 50% 50%, rgba(200,169,126,0.055) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  
+  .skills-hero .section-label {
+    justify-content: center;
+  }
+  .skills-hero .section-label::before,
+  .skills-hero .section-label::after { display: none; }
+  
+  .skills-hero h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+    font-weight: 900;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 1rem;
+    letter-spacing: -0.025em;
+  }
+  
+  .skills-hero p {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 580px;
+    margin: 0 auto;
+    line-height: 1.9;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .skill-domains {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    background: var(--border);
+  }
+  
+  /* ===================== DETAIL PAGES ===================== */
+  .detail-page {
+    padding-top: var(--nav-height);
+    min-height: 100vh;
+  }
+  
+  .detail-hero {
+    padding: 5.5rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+  
+  .detail-hero-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .detail-domain-label {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    margin-bottom: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  
+  .detail-title {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 900;
+    line-height: 0.97;
+    margin-bottom: 1.75rem;
+    letter-spacing: -0.03em;
+  }
+  
+  .detail-subtitle {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 680px;
+    line-height: 1.9;
+  }
+  
+  .detail-body {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 5rem 3rem;
+  }
+  
+  .detail-section-title {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+  }
+  
+  /* ===================== RESPONSIVE ===================== */
+  @media (max-width: 900px) {
+    .hero { padding: 0 1.5rem; padding-top: var(--nav-height); }
+    .hero-content { grid-template-columns: 1fr; gap: 3.5rem; }
+    .skill-orbit { grid-template-columns: 1fr 1fr; }
+    .skills-hero { padding: 4rem 1.5rem 3.5rem; }
+    .skill-domains { grid-template-columns: 1fr; }
+    .detail-hero { padding: 4rem 1.5rem 3rem; }
+    .detail-body { padding: 3.5rem 1.5rem; }
+  }
+  
+  @media (max-width: 640px) {
+    h1.hero-name { font-size: clamp(3rem, 12vw, 4rem); }
+    .hero-actions { flex-direction: column; align-items: flex-start; }
+    .skill-orbit { grid-template-columns: 1fr; }
+    .skills-hero h2 { font-size: 2.2rem; }
+  }
+  
