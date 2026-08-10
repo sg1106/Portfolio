@@ -4,7 +4,7 @@
 
 let currentPage = 'home';
 
-function showPage(id) {
+function showPage(id, updateHistory = true) {
   if (id === currentPage) return;
 
   const from = document.getElementById(currentPage);
@@ -27,11 +27,15 @@ function showPage(id) {
     // Reset + re-trigger scroll animations for new page
     setTimeout(() => {
       to.classList.remove('page-enter');
-      initReveal();
+      if (typeof initReveal === 'function') initReveal();
     }, 600);
 
     currentPage = id;
     updateNav(id);
+
+    if (updateHistory) {
+      history.pushState(null, null, '#' + id);
+    }
   }, 280);
 }
 
@@ -68,8 +72,40 @@ function updateNav(pageId) {
 // Scrolled nav style
 window.addEventListener('scroll', () => {
   const nav = document.querySelector('.nav');
-  nav.classList.toggle('scrolled', window.scrollY > 60);
+  if (nav) nav.classList.toggle('scrolled', window.scrollY > 60);
 }, { passive: true });
+
+// Page loading from URL hash on refresh
+function initPageFromHash() {
+  const hash = window.location.hash.substring(1);
+  const validPages = ['home', 'skills-overview', 'detail-finance', 'detail-tech', 'detail-product', 'detail-management'];
+  if (hash && validPages.includes(hash) && hash !== 'home') {
+    const homeEl = document.getElementById('home');
+    const targetEl = document.getElementById(hash);
+    if (homeEl && targetEl) {
+      homeEl.classList.remove('active');
+      targetEl.classList.add('active');
+      currentPage = hash;
+      updateNav(hash);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      
+      setTimeout(() => {
+        if (typeof initReveal === 'function') initReveal();
+      }, 100);
+    }
+  }
+}
+
+// Manage browser back/forward buttons
+window.addEventListener('popstate', () => {
+  const hash = window.location.hash.substring(1) || 'home';
+  const validPages = ['home', 'skills-overview', 'detail-finance', 'detail-tech', 'detail-product', 'detail-management'];
+  if (validPages.includes(hash)) {
+    showPage(hash, false);
+  }
+});
+
+window.addEventListener('DOMContentLoaded', initPageFromHash);
 
 // Expose globally
 window.showPage        = showPage;

@@ -31,9 +31,9 @@
   <div class="nav-logo" onclick="showPage('home')" id="nav-logo">SG</div>
   <ul class="nav-links">
     <li><a href="#" id="nav-home"       onclick="showPage('home'); return false;" class="active">Home</a></li>
-    <li><a href="#" id="nav-experience" onclick="scrollToSection('experience'); return false;">Experience</a></li>
+    <li><a href="#" id="nav-experience" onclick="showPage('experience-detail'); return false;">Experience</a></li>
     <li><a href="#" id="nav-skills"     onclick="showPage('skills-overview'); return false;">Skill Alignment</a></li>
-    <li><a href="https://drive.google.com/file/d/1k535mDe4-75rtQOh_n90DrmxJPPzil5Y/view?usp=sharing" target="_blank" id="nav-resume">Resume</a></li>
+    <li><a href="https://drive.google.com/file/d/1SRjVRVYyLxjWtMa4t_4dToJIS3QD7ZHe/view?usp=drive_link" target="_blank" id="nav-resume">Resume</a></li>
     <li><a href="#" id="nav-contact"    onclick="scrollToSection('contact'); return false;">Contact</a></li>
   </ul>
 </nav>
@@ -50,74 +50,135 @@
   <canvas id="canvas-particles"></canvas>
 
   <!-- ── Hero ── -->
-  <section class="hero">
-    <div class="hero-content">
+  <div class="hero-wrapper" id="hero-wrapper">
+    <section class="hero">
+      <div class="hero-content">
 
-      <!-- Left -->
-      <div class="hero-left">
-        <div class="hero-tag hero-anim-1">
-          <span class="tag-dot"></span>
-          Available for opportunities
+        <!-- Left -->
+        <div class="hero-left">
+          <div class="hero-tag hero-anim-1">
+            <span class="tag-dot"></span>
+            Available for opportunities
+          </div>
+
+          <h1 class="hero-name hero-anim-2">
+            Swastik<br>
+            <em>Ghosh</em>
+          </h1>
+
+          <p class="hero-desc hero-anim-3">
+            Manager at HSBC Financial Crime Analytics.<br>
+            Engineer by training, strategist by practice —<br>
+            building at the intersection of AI, finance, and data-driven decision-making.
+          </p>
+
+          <div class="hero-actions hero-anim-4">
+            <button type="button" class="btn btn-primary" onclick="showPage('skills-overview')" id="btn-explore-skills">Explore Skills</button>
+            <a href="https://drive.google.com/file/d/1SRjVRVYyLxjWtMa4t_4dToJIS3QD7ZHe/view?usp=drive_link" target="_blank" class="btn btn-outline" id="btn-view-resume">View Resume</a>
+            <button type="button" class="btn btn-outline btn-chat-trigger" style="border-color: var(--tech); color: var(--tech);" onclick="toggleChat()" id="btn-chat-resume">Ask AI (ResumeLLM)</button>
+          </div>
         </div>
 
-        <h1 class="hero-name hero-anim-2">
-          Swastik<br>
-          <em>Ghosh</em>
-        </h1>
+        <!-- Right — Achievement Flashcards -->
+        <div class="hero-right hero-anim-right">
+          <div class="flashcard-container" id="flashcard-container">
+            <div class="flashcard-track" id="flashcard-track">
 
-        <p class="hero-desc hero-anim-3">
-          Manager at HSBC Financial Crime Analytics.<br>
-          Engineer by training, strategist by practice —<br>
-          building at the intersection of AI, finance, and data-driven decision-making.
-        </p>
+              <!-- Technical Achievements -->
+              <div class="flash-card tech-card" data-index="0">
+                <div class="flash-badge tech-badge">⚙️ Technical</div>
+                <div class="flash-stat">97.5%</div>
+                <div class="flash-title">Leakage Detection Accuracy</div>
+                <div class="flash-desc">SVM, XGBoost &amp; Linear Regression on multi-sensor industrial data at Hitachi</div>
+                <div class="flash-org">Hitachi · 2023</div>
+              </div>
 
-        <div class="hero-actions hero-anim-4">
-          <button class="btn btn-primary" onclick="showPage('skills-overview')" id="btn-explore-skills">Explore Skills</button>
-          <a href="https://drive.google.com/file/d/1k535mDe4-75rtQOh_n90DrmxJPPzil5Y/view?usp=sharing" target="_blank" class="btn btn-outline" id="btn-view-resume">View Resume</a>
-          <button class="btn btn-outline btn-chat-trigger" style="border-color: var(--tech); color: var(--tech);" onclick="toggleChat()" id="btn-chat-resume">Ask AI (ResumeLLM)</button>
+              <div class="flash-card tech-card" data-index="1">
+                <div class="flash-badge tech-badge">🤖 Technical</div>
+                <div class="flash-stat">60%</div>
+                <div class="flash-title">Automation Gain via LLMs</div>
+                <div class="flash-desc">End-to-end LLM pipeline: code parsing, embedding graphs, RAG SQL &amp; vector DB at EY</div>
+                <div class="flash-org">Ernst &amp; Young · 2024</div>
+              </div>
+
+              <div class="flash-card tech-card" data-index="2">
+                <div class="flash-badge tech-badge">🛡️ Technical</div>
+                <div class="flash-stat">40%</div>
+                <div class="flash-title">Better Threat Detection</div>
+                <div class="flash-desc">LLM-powered vulnerability scanner using transformer NLP at EY</div>
+                <div class="flash-org">Ernst &amp; Young · 2025</div>
+              </div>
+
+              <div class="flash-card tech-card" data-index="3">
+                <div class="flash-badge tech-badge">🔬 Technical</div>
+                <div class="flash-stat">45%</div>
+                <div class="flash-title">AI Accuracy Boost</div>
+                <div class="flash-desc">Responsible AI models for toxicity/bias detection — significant NLP safety benchmark improvements</div>
+                <div class="flash-org">Ernst &amp; Young · 2025</div>
+              </div>
+
+              <div class="flash-card tech-card" data-index="4">
+                <div class="flash-badge tech-badge">💉 Technical</div>
+                <div class="flash-stat">50%</div>
+                <div class="flash-title">Faster Security Scans</div>
+                <div class="flash-desc">SQL injection testing automation slashed scan time &amp; reduced manual effort 60%</div>
+                <div class="flash-org">Ernst &amp; Young · 2025</div>
+              </div>
+
+              <!-- Non-Technical Achievements -->
+              <div class="flash-card nontch-card" data-index="5">
+                <div class="flash-badge nontch-badge">🏆 Leadership</div>
+                <div class="flash-stat">Manager</div>
+                <div class="flash-title">Global Financial Crime Lead</div>
+                <div class="flash-desc">Overseeing case prioritisation &amp; allocation across Singapore, UK, and Turkey markets</div>
+                <div class="flash-org">HSBC · 2026</div>
+              </div>
+
+              <div class="flash-card nontch-card" data-index="6">
+                <div class="flash-badge nontch-badge">📚 Publication</div>
+                <div class="flash-stat">IJFMR</div>
+                <div class="flash-title">Published Research · Fraud Detection</div>
+                <div class="flash-desc">Multi-Model Financial Fraud Detection with Explainable AI — ensemble ML for compliance teams</div>
+                <div class="flash-org">IJFMR · 2025</div>
+              </div>
+
+              <div class="flash-card nontch-card" data-index="7">
+                <div class="flash-badge nontch-badge">📖 Publication</div>
+                <div class="flash-stat">IJSREM</div>
+                <div class="flash-title">Published Research · Blockchain ML</div>
+                <div class="flash-desc">ML-Based Spectrum Sensing &amp; Management using Blockchain for distributed networks</div>
+                <div class="flash-org">IJSREM · 2023</div>
+              </div>
+
+              <div class="flash-card nontch-card" data-index="8">
+                <div class="flash-badge nontch-badge">🎓 Mentorship</div>
+                <div class="flash-stat">Volunteer</div>
+                <div class="flash-title">Teaching &amp; Peer Mentorship</div>
+                <div class="flash-desc">Led volunteer teaching in data science fundamentals, supporting junior peers on real projects</div>
+                <div class="flash-org">Community · Ongoing</div>
+              </div>
+
+              <div class="flash-card nontch-card" data-index="9">
+                <div class="flash-badge nontch-badge">📜 Certification</div>
+                <div class="flash-stat">LBS</div>
+                <div class="flash-title">Financial Analysis · London Business School</div>
+                <div class="flash-desc">Financial modelling, valuation frameworks, and quantitative analysis methodologies via Coursera</div>
+                <div class="flash-org">London Business School · Coursera</div>
+              </div>
+
+            </div>
+
+            <!-- Controls -->
+            <div class="flashcard-controls">
+              <button type="button" class="fc-btn fc-prev" id="fc-prev" onclick="flashPrev()" aria-label="Previous card">‹</button>
+              <div class="fc-dots" id="fc-dots"></div>
+              <button type="button" class="fc-btn fc-next" id="fc-next" onclick="flashNext()" aria-label="Next card">›</button>
+            </div>
+          </div>
         </div>
       </div>
-
-      <!-- Right — Skill cards -->
-      <div class="hero-right hero-anim-right">
-        <div class="skill-orbit">
-
-          <div class="skill-card" style="--card-color: var(--finance)"
-               onclick="showPage('detail-finance')" id="card-finance">
-            <div class="card-icon">📈</div>
-            <div class="card-title">Finance</div>
-            <div class="card-sub">Financial crime detection, risk models, market intelligence</div>
-            <div class="card-arrow">↗</div>
-          </div>
-
-          <div class="skill-card" style="--card-color: var(--tech)"
-               onclick="showPage('detail-tech')" id="card-tech">
-            <div class="card-icon">⚙️</div>
-            <div class="card-title">Technology</div>
-            <div class="card-sub">LLMs, ML systems, NLP &amp; full-stack deployment</div>
-            <div class="card-arrow">↗</div>
-          </div>
-
-          <div class="skill-card" style="--card-color: var(--product)"
-               onclick="showPage('detail-product')" id="card-product">
-            <div class="card-icon">🧭</div>
-            <div class="card-title">Product</div>
-            <div class="card-sub">AI-powered features, user-facing tools, end-to-end delivery</div>
-            <div class="card-arrow">↗</div>
-          </div>
-
-          <div class="skill-card" style="--card-color: var(--management)"
-               onclick="showPage('detail-management')" id="card-management">
-            <div class="card-icon">🤝</div>
-            <div class="card-title">Management</div>
-            <div class="card-sub">Cross-market teams, case workflows, strategic oversight</div>
-            <div class="card-arrow">↗</div>
-          </div>
-
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
   <!-- ── Stats Strip ── -->
   <div class="stats-strip">
@@ -141,49 +202,40 @@
     </div>
   </div>
 
-  <!-- ── Experience ── -->
+  <!-- ── Experience (Company Cards Only) ── -->
   <div id="experience">
     <div class="section">
       <div class="section-label reveal">Career</div>
       <h2 class="section-title reveal d1">Work Experience</h2>
+      <p class="section-subtitle reveal d2">Click on a company to explore the full details →</p>
 
-      <div class="timeline">
+      <div class="exp-company-grid">
 
-        <div class="timeline-item reveal d1">
-          <div class="timeline-dot"></div>
-          <div class="tl-company">HSBC · Financial Crime &amp; Future Analytics</div>
-          <div class="tl-role">Manager</div>
-          <div class="tl-period">Feb 2026 — Present · Bangalore, India</div>
-          <ul class="tl-bullets">
-            <li>Automated web-scraping system aggregating public internet data for financial crime identification via name-based searches across international markets.</li>
-            <li>Case prioritisation and allocation workflows across Singapore, UK, and Turkey markets.</li>
-            <li>Trigger generation for suspicious transaction detection and risk pattern flagging in new payment methods.</li>
-          </ul>
+        <div class="exp-company-card reveal d1" onclick="showPage('experience-detail')" id="exp-hsbc">
+          <div class="exp-co-accent" style="background: var(--finance);"></div>
+          <div class="exp-co-icon">🏦</div>
+          <div class="exp-co-name">HSBC</div>
+          <div class="exp-co-role">Manager</div>
+          <div class="exp-co-period">Feb 2026 — Present</div>
+          <div class="exp-co-arrow">↗</div>
         </div>
 
-        <div class="timeline-item reveal d2">
-          <div class="timeline-dot"></div>
-          <div class="tl-company">Ernst &amp; Young · Data Science &amp; ML</div>
-          <div class="tl-role">Consultant → Associate Consultant</div>
-          <div class="tl-period">Aug 2024 — Feb 2026 · Bangalore, India</div>
-          <ul class="tl-bullets">
-            <li>SQL injection testing automation for DVWA — reduced manual effort 60%, scan time 50%.</li>
-            <li>Responsible AI models for toxicity/bias/unsafe language detection; 45% accuracy boost.</li>
-            <li>LLM features in Python: code parsing, embedding-based graph generation, PDF/Excel output and RAG SQL/vector DB integration; 60% automation gain.</li>
-            <li>CyberRisk Quantification system with Monte Carlo simulations; 45% efficiency increase.</li>
-            <li>LLM-powered vulnerability scanner with transformer-based NLP; 40% better real-time threat detection.</li>
-          </ul>
+        <div class="exp-company-card reveal d2" onclick="showPage('experience-detail')" id="exp-ey">
+          <div class="exp-co-accent" style="background: var(--tech);"></div>
+          <div class="exp-co-icon">📊</div>
+          <div class="exp-co-name">Ernst &amp; Young</div>
+          <div class="exp-co-role">Consultant → Assoc. Consultant</div>
+          <div class="exp-co-period">Aug 2024 — Feb 2026</div>
+          <div class="exp-co-arrow">↗</div>
         </div>
 
-        <div class="timeline-item reveal d3">
-          <div class="timeline-dot"></div>
-          <div class="tl-company">Hitachi · Research Intern</div>
-          <div class="tl-role">Data Science &amp; Machine Learning</div>
-          <div class="tl-period">Aug 2023 — Nov 2023 · Bangalore, India</div>
-          <ul class="tl-bullets">
-            <li>ML models (SVM, XGBoost, Linear Regression) for leakage detection with 97.5% accuracy.</li>
-            <li>Improved response time 35%, lowered false positives 60%.</li>
-          </ul>
+        <div class="exp-company-card reveal d3" onclick="showPage('experience-detail')" id="exp-hitachi">
+          <div class="exp-co-accent" style="background: var(--product);"></div>
+          <div class="exp-co-icon">⚡</div>
+          <div class="exp-co-name">Hitachi</div>
+          <div class="exp-co-role">Research Intern · Data Science</div>
+          <div class="exp-co-period">Aug 2023 — Nov 2023</div>
+          <div class="exp-co-arrow">↗</div>
         </div>
 
       </div>
@@ -226,12 +278,63 @@
         <div class="proj-title">Finance AI Agent</div>
         <div class="proj-tech">Python · HTML/CSS · Flask · Finhub API</div>
         <div class="proj-desc">AI assistant delivering real-time stock updates, financial insights, and market history with personalised recommendations. Implements trend analysis and stock suggestion logic.</div>
+        <a href="https://finance-new-project-6.onrender.com" target="_blank" class="btn btn-outline" style="margin-top: 1rem; width: fit-content; padding: 0.5rem 1rem; font-size: 0.9rem;">View Project</a>
       </div>
       <div class="project-card reveal d2" id="proj-sentiment">
         <div class="proj-number">02</div>
         <div class="proj-title">Sentiment Analysis Chrome Extension</div>
         <div class="proj-tech">Python · JavaScript · HTML/CSS · Flask</div>
         <div class="proj-desc">Identifies sentiment keywords, computes text polarity, and visualises results through charts and word clouds. Packaged as a Chrome extension for real-time text analysis.</div>
+        <a href="https://sentiment-project-2-xder.onrender.com/" target="_blank" class="btn btn-outline" style="margin-top: 1rem; width: fit-content; padding: 0.5rem 1rem; font-size: 0.9rem;">View Project</a>
+      </div>
+      <div class="project-card reveal d3" id="proj-monte-carlo">
+        <div class="proj-number">03</div>
+        <div class="proj-title">Monte Carlo Wealth Simulator</div>
+        <div class="proj-tech">Finance · Simulation · Python</div>
+        <div class="proj-desc">Simulates wealth trajectories using Monte Carlo methods to model various market conditions and investment strategies over time.</div>
+        <a href="https://monte-carlo-wealth-simulator-3.onrender.com" target="_blank" class="btn btn-outline" style="margin-top: 1rem; width: fit-content; padding: 0.5rem 1rem; font-size: 0.9rem;">View Project</a>
+      </div>
+      <div class="project-card reveal d4" id="proj-market-impact">
+        <div class="proj-number">04</div>
+        <div class="proj-title">Market Impact &amp; Execution Cost Simulator</div>
+        <div class="proj-tech">Finance · Trading · Python</div>
+        <div class="proj-desc">Models the market impact and execution costs for large algorithmic trades, simulating slippage and liquidity consumption.</div>
+        <a href="https://marketimpact-execution-cost-simulator-1.onrender.com" target="_blank" class="btn btn-outline" style="margin-top: 1rem; width: fit-content; padding: 0.5rem 1rem; font-size: 0.9rem;">View Project</a>
+      </div>
+      <div class="project-card reveal d5" id="proj-order-book">
+        <div class="proj-number">05</div>
+        <div class="proj-title">Order Book Liquidity Engine</div>
+        <div class="proj-tech">Finance · Market Microstructure · Python</div>
+        <div class="proj-desc">Simulation engine for order book liquidity, matching bids and asks dynamically to evaluate market microstructure scenarios.</div>
+        <a href="https://order-book-liquidity-simulation-engine.onrender.com" target="_blank" class="btn btn-outline" style="margin-top: 1rem; width: fit-content; padding: 0.5rem 1rem; font-size: 0.9rem;">View Project</a>
+      </div>
+      <div class="project-card reveal d6" id="proj-algo-trading">
+        <div class="proj-number">06</div>
+        <div class="proj-title">Algorithmic Trading Battle Simulator</div>
+        <div class="proj-tech">Finance · Algorithmic Trading · Python</div>
+        <div class="proj-desc">Platform to backtest and pit different algorithmic trading strategies against each other in historical market environments.</div>
+        <a href="https://algorithmic-trading-battle-simulator.onrender.com" target="_blank" class="btn btn-outline" style="margin-top: 1rem; width: fit-content; padding: 0.5rem 1rem; font-size: 0.9rem;">View Project</a>
+      </div>
+      <div class="project-card reveal d7" id="proj-black-scholes">
+        <div class="proj-number">07</div>
+        <div class="proj-title">Black-Scholes Visual Explainer</div>
+        <div class="proj-tech">Finance · Derivatives · Data Viz</div>
+        <div class="proj-desc">Interactive visual explainer for the Black-Scholes options pricing model, breaking down Greeks and volatility impact dynamically.</div>
+        <a href="https://blackscholesvisualexplainer-1.onrender.com" target="_blank" class="btn btn-outline" style="margin-top: 1rem; width: fit-content; padding: 0.5rem 1rem; font-size: 0.9rem;">View Project</a>
+      </div>
+      <div class="project-card reveal d8" id="proj-volatility-surface">
+        <div class="proj-number">08</div>
+        <div class="proj-title">Volatility Surface Builder</div>
+        <div class="proj-tech">Finance · Quantitative Analysis · Python</div>
+        <div class="proj-desc">Constructs and visualises implied volatility surfaces for options chains across various strikes and maturities.</div>
+        <a href="https://volatility-surface-builder-3.onrender.com" target="_blank" class="btn btn-outline" style="margin-top: 1rem; width: fit-content; padding: 0.5rem 1rem; font-size: 0.9rem;">View Project</a>
+      </div>
+      <div class="project-card reveal d9" id="proj-systemic-risk">
+        <div class="proj-number">09</div>
+        <div class="proj-title">Systemic Risk Contagion Engine</div>
+        <div class="proj-tech">Finance · Risk Management · Network Theory</div>
+        <div class="proj-desc">Models systemic risk and financial contagion across interconnected banking networks to assess cascading defaults.</div>
+        <a href="https://systemic-risk-contagion-network-engine.onrender.com" target="_blank" class="btn btn-outline" style="margin-top: 1rem; width: fit-content; padding: 0.5rem 1rem; font-size: 0.9rem;">View Project</a>
       </div>
     </div>
   </div>
@@ -391,7 +494,7 @@
 
   <div class="detail-hero" style="background: radial-gradient(ellipse 65% 80% at 80% 50%, rgba(200,169,126,0.09), transparent 60%);">
     <div class="detail-hero-inner">
-      <button class="back-btn" onclick="showPage('skills-overview')" id="back-finance">← Back to Skills</button>
+      <button type="button" class="back-btn" onclick="showPage('skills-overview')" id="back-finance">← Back to Skills</button>
       <div class="detail-domain-label" style="color: var(--finance);">⬡ Skill Alignment · Finance</div>
       <h1 class="detail-title" style="color: var(--finance);">Finance</h1>
       <p class="detail-subtitle">From detecting financial crime at a global bank to building probabilistic risk quantification models — my work lives at the intersection of data, money, and consequence.</p>
@@ -504,7 +607,7 @@
 
   <div class="detail-hero" style="background: radial-gradient(ellipse 65% 80% at 80% 50%, rgba(126,200,200,0.08), transparent 60%);">
     <div class="detail-hero-inner">
-      <button class="back-btn" onclick="showPage('skills-overview')" id="back-tech">← Back to Skills</button>
+      <button type="button" class="back-btn" onclick="showPage('skills-overview')" id="back-tech">← Back to Skills</button>
       <div class="detail-domain-label" style="color: var(--tech);">⬡ Skill Alignment · Technology</div>
       <h1 class="detail-title" style="color: var(--tech);">Technology</h1>
       <p class="detail-subtitle">I build production-grade ML and AI systems with measurable outcomes. My engineering spans from transformer-based NLP to end-to-end LLM pipelines — always in service of real business problems.</p>
@@ -637,7 +740,7 @@
 
   <div class="detail-hero" style="background: radial-gradient(ellipse 65% 80% at 80% 50%, rgba(169,126,200,0.08), transparent 60%);">
     <div class="detail-hero-inner">
-      <button class="back-btn" onclick="showPage('skills-overview')" id="back-product">← Back to Skills</button>
+      <button type="button" class="back-btn" onclick="showPage('skills-overview')" id="back-product">← Back to Skills</button>
       <div class="detail-domain-label" style="color: var(--product);">⬡ Skill Alignment · Product Management</div>
       <h1 class="detail-title" style="color: var(--product);">Product</h1>
       <p class="detail-subtitle">I've shipped tools from zero to production — designing workflows, handling edge cases, and delivering real user value. My product mindset comes from owning features end-to-end in high-stakes environments.</p>
@@ -748,7 +851,7 @@
 
   <div class="detail-hero" style="background: radial-gradient(ellipse 65% 80% at 80% 50%, rgba(200,126,154,0.08), transparent 60%);">
     <div class="detail-hero-inner">
-      <button class="back-btn" onclick="showPage('skills-overview')" id="back-management">← Back to Skills</button>
+      <button type="button" class="back-btn" onclick="showPage('skills-overview')" id="back-management">← Back to Skills</button>
       <div class="detail-domain-label" style="color: var(--management);">⬡ Skill Alignment · Management</div>
       <h1 class="detail-title" style="color: var(--management);">Management</h1>
       <p class="detail-subtitle">As a Manager at HSBC, I coordinate cross-market workflows across three international regions. I lead through clarity, structure, and accountability — not authority alone.</p>
@@ -838,9 +941,161 @@
 </div>
 
 
+<!-- ╔══════════════════════════════════════════════════════╗
+     ║              EXPERIENCE DETAIL PAGE                ║
+     ╚══════════════════════════════════════════════════════╝ -->
+<div id="experience-detail" class="page">
+
+  <div class="exp-detail-hero">
+    <div class="exp-detail-hero-inner">
+      <button type="button" class="back-btn" onclick="showPage('home')" id="back-experience">← Back to Home</button>
+      <div class="section-label">Career Journey</div>
+      <h1 class="exp-detail-heading">Work Experience</h1>
+      <p class="exp-detail-subtext">3+ years across global banking, top-tier consulting, and applied research — building real systems with measurable impact.</p>
+    </div>
+  </div>
+
+  <div class="exp-detail-body">
+
+    <!-- HSBC -->
+    <div class="exp-block reveal d1" id="exp-block-hsbc">
+      <div class="exp-block-header" style="--eb-color: var(--finance);">
+        <div class="exp-block-top">
+          <div class="exp-block-icon">🏦</div>
+          <div>
+            <div class="exp-block-company" style="color: var(--finance);">HSBC · Financial Crime &amp; Future Analytics</div>
+            <div class="exp-block-role">Manager</div>
+            <div class="exp-block-period">Feb 2026 — Present · Bangalore, India</div>
+          </div>
+        </div>
+        <div class="exp-block-badge" style="border-color: var(--finance); color: var(--finance);">Current</div>
+      </div>
+      <div class="exp-block-content">
+        <div class="exp-item-grid">
+          <div class="exp-item-card" style="--ei-color: var(--finance);">
+            <div class="exp-item-icon">🕸️</div>
+            <div class="exp-item-title">Web Intelligence System</div>
+            <div class="exp-item-desc">Automated web-scraping system aggregating public internet data for financial crime identification via name-based searches across international markets.</div>
+          </div>
+          <div class="exp-item-card" style="--ei-color: var(--finance);">
+            <div class="exp-item-icon">📋</div>
+            <div class="exp-item-title">Case Prioritisation Workflows</div>
+            <div class="exp-item-desc">Case prioritisation and allocation workflows across Singapore, UK, and Turkey markets — coordinating multi-team dependencies in real time.</div>
+          </div>
+          <div class="exp-item-card" style="--ei-color: var(--finance);">
+            <div class="exp-item-icon">🚨</div>
+            <div class="exp-item-title">Suspicious Transaction Detection</div>
+            <div class="exp-item-desc">Trigger generation for suspicious transaction detection and risk pattern flagging in new payment methods across global banking channels.</div>
+          </div>
+        </div>
+        <div class="exp-metrics-row">
+          <div class="exp-metric-pill" style="--em-color: var(--finance);"><span>3</span> Markets</div>
+          <div class="exp-metric-pill" style="--em-color: var(--finance);"><span>Global</span> Scale</div>
+          <div class="exp-metric-pill" style="--em-color: var(--finance);"><span>AML</span> Domain</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EY -->
+    <div class="exp-block reveal d2" id="exp-block-ey">
+      <div class="exp-block-header" style="--eb-color: var(--tech);">
+        <div class="exp-block-top">
+          <div class="exp-block-icon">📊</div>
+          <div>
+            <div class="exp-block-company" style="color: var(--tech);">Ernst &amp; Young · Data Science &amp; ML</div>
+            <div class="exp-block-role">Consultant → Associate Consultant</div>
+            <div class="exp-block-period">Aug 2024 — Feb 2026 · Bangalore, India</div>
+          </div>
+        </div>
+      </div>
+      <div class="exp-block-content">
+        <div class="exp-item-grid">
+          <div class="exp-item-card" style="--ei-color: var(--tech);">
+            <div class="exp-item-icon">🤖</div>
+            <div class="exp-item-title">LLM Feature Pipeline</div>
+            <div class="exp-item-desc">Code parsing, embedding-based graph generation, PDF/Excel output and RAG SQL/vector DB integration — 60% automation gain.</div>
+            <div class="exp-item-metric" style="color: var(--tech);">60% Automation ↑</div>
+          </div>
+          <div class="exp-item-card" style="--ei-color: var(--tech);">
+            <div class="exp-item-icon">🛡️</div>
+            <div class="exp-item-title">LLM Vulnerability Scanner</div>
+            <div class="exp-item-desc">Transformer-based NLP system with conversational interface for real-time threat detection. 40% better than baseline methods.</div>
+            <div class="exp-item-metric" style="color: var(--tech);">40% Better Detection</div>
+          </div>
+          <div class="exp-item-card" style="--ei-color: var(--tech);">
+            <div class="exp-item-icon">⚖️</div>
+            <div class="exp-item-title">Responsible AI Models</div>
+            <div class="exp-item-desc">Toxicity, bias, and unsafe language classification models with 45% accuracy improvement over baseline safety benchmarks.</div>
+            <div class="exp-item-metric" style="color: var(--tech);">45% Accuracy ↑</div>
+          </div>
+          <div class="exp-item-card" style="--ei-color: var(--tech);">
+            <div class="exp-item-icon">💉</div>
+            <div class="exp-item-title">SQL Injection Automation</div>
+            <div class="exp-item-desc">Combined web crawling, ML &amp; GenAI payload generation to automate SQL injection testing. Slashed manual effort 60%, scan time 50%.</div>
+            <div class="exp-item-metric" style="color: var(--tech);">60% Effort ↓ · 50% Faster</div>
+          </div>
+          <div class="exp-item-card" style="--ei-color: var(--tech);">
+            <div class="exp-item-icon">📉</div>
+            <div class="exp-item-title">CyberRisk Quantification</div>
+            <div class="exp-item-desc">Probabilistic risk models using Monte Carlo simulations and SQL threat intelligence for risk-adjusted financial mitigations. 45% efficiency increase.</div>
+            <div class="exp-item-metric" style="color: var(--tech);">45% Efficiency ↑</div>
+          </div>
+        </div>
+        <div class="exp-metrics-row">
+          <div class="exp-metric-pill" style="--em-color: var(--tech);"><span>60%</span> Automation</div>
+          <div class="exp-metric-pill" style="--em-color: var(--tech);"><span>40%</span> Better Detection</div>
+          <div class="exp-metric-pill" style="--em-color: var(--tech);"><span>1.5 yrs</span> Duration</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hitachi -->
+    <div class="exp-block reveal d3" id="exp-block-hitachi">
+      <div class="exp-block-header" style="--eb-color: var(--product);">
+        <div class="exp-block-top">
+          <div class="exp-block-icon">⚡</div>
+          <div>
+            <div class="exp-block-company" style="color: var(--product);">Hitachi · Research Intern</div>
+            <div class="exp-block-role">Data Science &amp; Machine Learning</div>
+            <div class="exp-block-period">Aug 2023 — Nov 2023 · Bangalore, India</div>
+          </div>
+        </div>
+      </div>
+      <div class="exp-block-content">
+        <div class="exp-item-grid">
+          <div class="exp-item-card" style="--ei-color: var(--product);">
+            <div class="exp-item-icon">🔍</div>
+            <div class="exp-item-title">Leakage Detection ML Models</div>
+            <div class="exp-item-desc">SVM, XGBoost, and Linear Regression models integrating pressure/flow/temperature sensors with system topology. Achieved 97.5% detection accuracy.</div>
+            <div class="exp-item-metric" style="color: var(--product);">97.5% Accuracy</div>
+          </div>
+          <div class="exp-item-card" style="--ei-color: var(--product);">
+            <div class="exp-item-icon">⚡</div>
+            <div class="exp-item-title">Performance Improvements</div>
+            <div class="exp-item-desc">Improved response time by 35% and lowered false positives by 60% through model optimisation and feature engineering.</div>
+            <div class="exp-item-metric" style="color: var(--product);">35% Faster · 60% Fewer FP</div>
+          </div>
+        </div>
+        <div class="exp-metrics-row">
+          <div class="exp-metric-pill" style="--em-color: var(--product);"><span>97.5%</span> Accuracy</div>
+          <div class="exp-metric-pill" style="--em-color: var(--product);"><span>35%</span> Faster</div>
+          <div class="exp-metric-pill" style="--em-color: var(--product);"><span>ML</span> Research</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    © 2026 Swastik Ghosh &nbsp;·&nbsp;
+    <span class="footer-link" onclick="showPage('home')">Back to Home</span>
+  </footer>
+</div>
+
+
 <!-- ═══════════════════════ CHATBOT (RESUME LLM) ════════════════════════ -->
 <!-- Floating Action Button -->
-<button class="chat-fab" id="chat-fab" onclick="toggleChat()" aria-label="Open Resume Assistant">
+<button type="button" class="chat-fab" id="chat-fab" onclick="toggleChat()" aria-label="Open Resume Assistant">
   <span class="chat-fab-icon">🤖</span>
   <span class="chat-fab-text">Ask AI</span>
 </button>
@@ -854,7 +1109,7 @@
         <span class="chat-status-dot"></span> Online (Gemini + RAG)
       </p>
     </div>
-    <button class="chat-close-btn" onclick="toggleChat()" aria-label="Close Chat">&times;</button>
+    <button type="button" class="chat-close-btn" onclick="toggleChat()" aria-label="Close Chat">&times;</button>
   </div>
   
   <div class="chat-messages" id="chat-messages">
@@ -866,13 +1121,13 @@
   </div>
 
   <div class="chat-suggestions" id="chat-suggestions">
-    <button class="chat-suggest-btn" onclick="sendSuggestedQuestion('What is Swastik\'s current role?')">Current Role?</button>
-    <button class="chat-suggest-btn" onclick="sendSuggestedQuestion('Tell me about his EY experience')">EY Experience</button>
-    <button class="chat-suggest-btn" onclick="sendSuggestedQuestion('What are his core technical skills?')">Technical Skills</button>
-    <button class="chat-suggest-btn" onclick="sendSuggestedQuestion('What research papers has he published?')">Publications</button>
+    <button type="button" class="chat-suggest-btn" onclick="sendSuggestedQuestion(event, 'What is Swastik\'s current role?')">Current Role?</button>
+    <button type="button" class="chat-suggest-btn" onclick="sendSuggestedQuestion(event, 'Tell me about his EY experience')">EY Experience</button>
+    <button type="button" class="chat-suggest-btn" onclick="sendSuggestedQuestion(event, 'What are his core technical skills?')">Technical Skills</button>
+    <button type="button" class="chat-suggest-btn" onclick="sendSuggestedQuestion(event, 'What research papers has he published?')">Publications</button>
   </div>
 
-  <form class="chat-input-area" id="chat-form" onsubmit="handleChatSubmit(event)">
+  <form class="chat-input-area" id="chat-form" onsubmit="handleChatSubmit(event); return false;">
     <input type="text" class="chat-input" id="chat-input" placeholder="Ask a question..." required autocomplete="off" />
     <button type="button" class="chat-mic-btn" id="chat-mic-btn" onclick="toggleVoiceInput()" aria-label="Voice Input">
       <span class="chat-mic-icon">🎤</span>
@@ -890,6 +1145,7 @@
 <script src="js/particles.js"></script>
 <script src="js/cursor.js"></script>
 <script src="js/chat.js"></script>
+<script src="js/flashcard.js"></script>
 
 </body>
 </html>
