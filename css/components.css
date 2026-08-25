@@ -573,16 +573,28 @@
 
 .contact-icon { font-size: 0.9rem; flex-shrink: 0; }
 
-/* ===================== DOMAIN OVERVIEW CARDS ===================== */
+/* ===================== DOMAIN OVERVIEW ROWS ===================== */
 .domain-card {
-  background: var(--bg);
-  padding: 3.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.5rem;
+  background: transparent;
+  padding: 2.5rem;
+  border-radius: 8px;
   cursor: pointer;
   position: relative;
   overflow: hidden;
-  transition: background var(--slow) ease;
+  transition: background var(--normal) ease, transform 0.4s ease;
+  border: 1px solid transparent;
+  border-left: 3px solid var(--domain-color);
 }
-.domain-card:hover { background: var(--surface); }
+.domain-card:hover {
+  background: var(--surface);
+  transform: translateX(8px);
+  border-color: rgba(255, 255, 255, 0.05);
+  border-left-color: var(--domain-color);
+}
 
 .domain-shimmer {
   position: absolute;
@@ -591,7 +603,7 @@
   background: linear-gradient(
     105deg,
     transparent 40%,
-    rgba(255,255,255,0.025) 50%,
+    rgba(255, 255, 255, 0.02) 50%,
     transparent 60%
   );
   transition: transform 0.8s ease;
@@ -600,66 +612,89 @@
 .domain-card:hover .domain-shimmer { transform: translateX(100%); }
 
 .domain-card::after {
-  content: '';
-  position: absolute;
-  bottom: 0; left: 0; right: 0;
-  height: 3px;
-  background: var(--domain-color);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.65s var(--ease-out);
+  display: none; /* Removed bottom border */
 }
-.domain-card:hover::after { transform: scaleX(1); }
 
+/* Row Sections */
+.domain-left {
+  flex: 0 0 180px;
+  display: flex;
+  flex-direction: column;
+}
+.domain-middle {
+  flex: 1 1 auto;
+}
+.domain-right {
+  flex: 0 0 250px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Typography & Elements */
 .domain-number {
   font-family: var(--font-display);
-  font-size: 5rem;
+  font-size: 2.5rem;
   font-weight: 900;
   color: var(--domain-color);
-  opacity: 0.08;
+  opacity: 0.2;
   line-height: 1;
   margin-bottom: 0.5rem;
-  transition: opacity var(--slow) ease;
+  transition: opacity var(--normal) ease;
   user-select: none;
 }
-.domain-card:hover .domain-number { opacity: 0.16; }
+.domain-card:hover .domain-number { opacity: 0.5; }
 
-.domain-icon-large { font-size: 2.5rem; margin-bottom: 1.1rem; position: relative; z-index: 1; }
+.domain-icon-large { 
+  font-size: 2rem; 
+  margin-bottom: 0.8rem; 
+}
 
 .domain-title {
   font-family: var(--font-display);
-  font-size: 1.85rem;
+  font-size: 1.5rem;
   font-weight: 700;
-  color: var(--domain-color);
-  margin-bottom: 0.9rem;
-  position: relative; z-index: 1;
+  color: var(--text);
+  margin-bottom: 0;
 }
 
 .domain-summary {
   color: var(--muted);
-  font-size: 0.87rem;
-  line-height: 1.9;
-  margin-bottom: 1.5rem;
-  position: relative; z-index: 1;
+  font-size: 0.9rem;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .domain-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+  .domain-left, .domain-right {
+    flex: none;
+    width: 100%;
+  }
 }
 
 .domain-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
-  margin-bottom: 1.75rem;
-  position: relative; z-index: 1;
+  margin-bottom: 1.5rem;
 }
 
 .domain-tag {
   background: rgba(255,255,255,0.03);
   border: 1px solid rgba(255,255,255,0.08);
-  padding: 0.28rem 0.7rem;
+  padding: 0.28rem 0.6rem;
   font-family: var(--font-mono);
   font-size: 0.6rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
+  border-radius: 4px;
 }
 
 .domain-cta {

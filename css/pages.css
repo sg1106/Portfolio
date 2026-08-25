@@ -697,10 +697,12 @@ h1.hero-name em {
 }
 
 .skill-domains {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 2px;
-  background: var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 2rem 3rem;
+  max-width: var(--max-width);
+  margin: 0 auto;
 }
 
 /* ===================== DETAIL PAGES ===================== */

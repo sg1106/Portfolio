@@ -181,10 +181,10 @@ async function handleChatSubmit(event) {
   // Show typing indicator
   setTyping(true);
 
-  // Determine API endpoint dynamically (helps when running index.html on VS Code Live Server or opening file:// directly)
-  let apiURL = '/ask';
+  // Determine API endpoint dynamically (uses Hugging Face Space backend when deployed)
+  let apiURL = 'https://sg1106-llm.hf.space/ask';
   if (window.location.protocol === 'file:' || 
-      (window.location.port !== '7860' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'))) {
+      (window.location.port === '7860' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'))) {
     apiURL = 'http://127.0.0.1:7860/ask';
   }
 
